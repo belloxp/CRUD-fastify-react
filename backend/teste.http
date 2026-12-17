@@ -1,0 +1,128 @@
+###  CADASTRAR CAMISETA
+POST http://localhost:3000/camiseta
+Content-Type: application/json
+
+{
+    "nomeCamiseta": "Paula Camisas",
+    "tipo": "POLO",
+    "precoUnitario": 100.99,
+    "quantidadeEstoque": 15
+}
+
+
+### LISTAR CAMISETA
+GET http://localhost:3000/camisetas
+
+### CONSULTAR CAMISETA
+GET http://localhost:3000/camiseta/1
+
+### DELETAR CAMISETA
+DELETE http://localhost:3000/camiseta/1
+
+### ATUALIZAR CAMISETA
+PUT http://localhost:3000/camiseta/2
+content-type: application/json
+
+{
+    "nomeCamiseta": "Paula ATUALIZADP",
+    "tipo": "POLO",
+    "precoUnitario": 100.99,
+    "quantidadeEstoque": 15
+}
+
+###USUARIO
+
+###  CADASTRAR USUARIO
+POST http://localhost:3000/usuario
+Content-Type: application/json
+
+{
+    "nome": "Paula",
+    "email": "paula@gmail.com",
+    "senha": "123"
+}
+
+
+### LISTAR USUARIO
+GET http://localhost:3000/usuarios
+
+### CONSULTAR USUARIO
+GET http://localhost:3000/usuario/1
+
+### DELETAR USUARIO
+DELETE http://localhost:3000/usuario/1
+
+### ATUALIZAR USUARIO
+PUT http://localhost:3000/usuario/2
+content-type: application/json
+
+{
+    "nome": "Paula Atualizada",
+    "email": "paula@gmail.com",
+    "senha": "123"
+}
+
+### MOVIMENTO
+
+###  CADASTRAR MOVIMENTO - COMPRA (entra no estoque)
+POST http://localhost:3000/movimento
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idCamiseta": 1,
+    "tipo": "COMPRA",
+    "quantidade": 500,
+    "data": "2026-08-19"
+}
+
+###  CADASTRAR MOVIMENTO - VENDA (sai do estoque)
+POST http://localhost:3000/movimento
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idCamiseta": 1,
+    "tipo": "VENDA",
+    "quantidade": 200,
+    "data": "2026-08-19"
+}
+
+###  CADASTRAR MOVIMENTO - fora do lote permitido (400)
+POST http://localhost:3000/movimento
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idCamiseta": 1,
+    "tipo": "COMPRA",
+    "quantidade": 50,
+    "data": "2026-08-19"
+}
+
+###  CADASTRAR MOVIMENTO - estoque insuficiente (400)
+POST http://localhost:3000/movimento
+Content-Type: application/json
+
+{
+    "idUsuario": 1,
+    "idCamiseta": 1,
+    "tipo": "VENDA",
+    "quantidade": 1000,
+    "data": "2026-08-19"
+}
+
+###  CADASTRAR MOVIMENTO - usuario inexistente (404)
+POST http://localhost:3000/movimento
+Content-Type: application/json
+
+{
+    "idUsuario": 999,
+    "idCamiseta": 1,
+    "tipo": "COMPRA",
+    "quantidade": 100,
+    "data": "2026-08-19"
+}
+
+### LISTAR MOVIMENTO
+GET http://localhost:3000/movimentos
