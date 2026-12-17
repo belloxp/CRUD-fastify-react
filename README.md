@@ -3,9 +3,9 @@
 Sistema de estoque de camisetas com cadastro de **camisetas**, **usuários** e **movimentos**
 de compra e venda. A venda baixa o estoque, e o valor total tem desconto por faixa de quantidade.
 
-**Front:** React, Vite, React Router
-**Back:** Node.js, Fastify, Sequelize, MySQL
-**Testes:** Jest
+**Front:** React, Vite, React Router || 
+**Back:** Node.js, Fastify, Sequelize, MySQL || 
+**Testes:** Jest ||
 
 ## Rotas
 
